@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice-Based Online Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Voice-Based Online Quiz</h1>
+
+        <div id="signup-login-container">
+            <h2>Signup / Login</h2>
+            <form id="signup-login-form">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required><br><br>
+
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required><br><br>
+
+                <button type="submit">Signup / Login</button>
+            </form>
+        </div>
+
+        <div id="welcome-message" style="display:none;">
+            <h2>Welcome, <span id="user-display"></span>!</h2>
+            <button id="start-quiz-btn">Start Quiz</button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('signup-login-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            // Send signup/login data to server using fetch API
+            fetch('/signup-login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ username, password })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('user-display').textContent = username;
+                    document.getElementById('signup-login-container').style.display = 'none';
+                    document.getElementById('welcome-message').style.display = 'block';
+                } else {
+                    alert(data.message);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
